@@ -1,5 +1,5 @@
-package com.hanisika.tests;
 
+package com.hanisika.tests;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -10,11 +10,13 @@ import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
+import com.hanisika.pages.LoginPage;
+
 public class LoginTest {
 
     WebDriver driver;
+    LoginPage loginPage;
 
-    // Runs before every test
     @BeforeMethod
     public void setup() {
 
@@ -23,20 +25,18 @@ public class LoginTest {
         driver.manage().window().maximize();
 
         driver.get("https://www.saucedemo.com/");
+
+        loginPage = new LoginPage(driver);
     }
 
-    // Test 1: Valid login
     @Test
     public void validLogin() {
 
-        driver.findElement(By.id("user-name"))
-              .sendKeys("standard_user");
+        loginPage.enterUsername("standard_user");
 
-        driver.findElement(By.id("password"))
-              .sendKeys("secret_sauce");
+        loginPage.enterPassword("secret_sauce");
 
-        driver.findElement(By.id("login-button"))
-              .click();
+        loginPage.clickLogin();
 
         String actualUrl = driver.getCurrentUrl();
 
@@ -46,18 +46,14 @@ public class LoginTest {
         );
     }
 
-    // Test 2: Invalid login
     @Test
     public void invalidLogin() {
 
-        driver.findElement(By.id("user-name"))
-              .sendKeys("wrong_user");
+        loginPage.enterUsername("wrong_user");
 
-        driver.findElement(By.id("password"))
-              .sendKeys("wrong_password");
+        loginPage.enterPassword("wrong_password");
 
-        driver.findElement(By.id("login-button"))
-              .click();
+        loginPage.clickLogin();
 
         String errorMessage = driver.findElement(
             By.cssSelector("[data-test='error']")
@@ -71,7 +67,6 @@ public class LoginTest {
         );
     }
 
-    // Runs after every test
     @AfterMethod
     public void tearDown() {
 
