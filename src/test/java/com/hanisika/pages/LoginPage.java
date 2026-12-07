@@ -1,18 +1,18 @@
-package com.hanisika.pages;
 
+package com.hanisika.pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
 public class LoginPage {
 
-    // Browser driver
     WebDriver driver;
 
     // Locators
-    By usernameField = By.id("user-name");
-    By passwordField = By.id("password");
-    By loginButton = By.id("login-button");
+    private By usernameField = By.id("user-name");
+    private By passwordField = By.id("password");
+    private By loginButton = By.id("login-button");
+    private By errorMessage = By.cssSelector("[data-test='error']");
 
     // Constructor
     public LoginPage(WebDriver driver) {
@@ -32,5 +32,10 @@ public class LoginPage {
     // Click login
     public void clickLogin() {
         driver.findElement(loginButton).click();
+    }
+
+    // Get login error message
+    public String getErrorMessage() {
+        return driver.findElement(errorMessage).getText();
     }
 }

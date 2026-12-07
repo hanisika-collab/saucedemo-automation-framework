@@ -1,7 +1,6 @@
 
 package com.hanisika.tests;
 
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 
@@ -55,12 +54,10 @@ public class LoginTest {
 
         loginPage.clickLogin();
 
-        String errorMessage = driver.findElement(
-            By.cssSelector("[data-test='error']")
-        ).getText();
+        String actualError = loginPage.getErrorMessage();
 
         Assert.assertTrue(
-            errorMessage.contains(
+            actualError.contains(
                 "Username and password do not match"
             ),
             "Expected error message was not displayed!"
