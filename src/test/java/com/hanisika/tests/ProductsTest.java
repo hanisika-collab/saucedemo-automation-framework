@@ -3,11 +3,15 @@ package com.hanisika.tests;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
-
 import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
+
+import java.time.Duration;
+
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
 import com.hanisika.pages.LoginPage;
 import com.hanisika.pages.ProductsPage;
@@ -15,7 +19,6 @@ import com.hanisika.pages.ProductsPage;
 public class ProductsTest {
 
     WebDriver driver;
-
     LoginPage loginPage;
     ProductsPage productsPage;
 
@@ -23,7 +26,6 @@ public class ProductsTest {
     public void setup() {
 
         driver = new ChromeDriver();
-
         driver.manage().window().maximize();
 
         driver.get("https://www.saucedemo.com/");
@@ -32,10 +34,20 @@ public class ProductsTest {
         loginPage = new LoginPage(driver);
 
         loginPage.enterUsername("standard_user");
-
         loginPage.enterPassword("secret_sauce");
-
         loginPage.clickLogin();
+
+        // Wait for successful login
+        WebDriverWait wait = new WebDriverWait(
+            driver,
+            Duration.ofSeconds(10)
+        );
+
+        wait.until(
+            ExpectedConditions.urlContains("inventory.html")
+        );
+
+        System.out.println("Current URL: " + driver.getCurrentUrl());
 
         // Initialize Products Page
         productsPage = new ProductsPage(driver);
@@ -75,4 +87,3 @@ public class ProductsTest {
         }
     }
 }
- 
