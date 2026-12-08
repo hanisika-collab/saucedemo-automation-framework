@@ -8,6 +8,7 @@ import java.nio.file.StandardCopyOption;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
@@ -21,7 +22,7 @@ public class TestListener implements ITestListener {
 
     @Override
     public void onTestFailure(ITestResult result) {
-
+    	updateBrowserStackStatus(result);
         System.out.println("TEST FAILED: " + result.getName());
 
         Object testClass = result.getInstance();
@@ -39,9 +40,12 @@ public class TestListener implements ITestListener {
             System.out.println("Screenshot not captured: WebDriver is null.");
         }
     }
+    
+
 
     @Override
     public void onTestSuccess(ITestResult result) {
+    	updateBrowserStackStatus(result);
         System.out.println("TEST PASSED: " + result.getName());
     }
 
@@ -71,6 +75,38 @@ public class TestListener implements ITestListener {
 
         } catch (IOException e) {
             System.out.println("Could not save screenshot: " + e.getMessage());
+        }
+        
+        
+    }
+    private void updateBrowserStackStatus(ITestResult result) {
+
+        WebDriver driver = null;
+
+        Object testClass = result.getInstance();
+
+        if (testClass instanceof LoginTest) {
+            driver = ((LoginTest) testClass).driver;
+        } else if (testClass instanceof ProductsTest) {
+            driver = ((ProductsTest) testClass).driver;
+        }
+
+        if (driver != null) {
+
+            String status = result.isSuccess() ? "passed" : "failed";
+
+            String reason = result.isSuccess()
+                    ? "Test passed successfully"
+                    : "Test failed: " + result.getName();
+
+            reason = reason.replace("\\", "\\\\")
+                           .replace("\"", "\\\"");
+
+            String script = "browserstack_executor: {\"action\": \"setSessionStatus\","
+                    + "\"arguments\": {\"status\":\"" + status
+                    + "\", \"reason\":\"" + reason + "\"}}";
+
+            ((JavascriptExecutor) driver).executeScript(script);
         }
     }
 }
