@@ -2,7 +2,7 @@
 package com.hanisika.tests;
 
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
+import com.hanisika.factory.DriverFactory;
 import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
@@ -18,8 +18,10 @@ public class LoginTest {
     @BeforeMethod(alwaysRun = true)
     public void setup() {
 
-        driver = new ChromeDriver();
+    	driver = DriverFactory.createDriver();
+
         driver.manage().window().maximize();
+
         driver.get("https://www.saucedemo.com/");
 
         loginPage = new LoginPage(driver);
