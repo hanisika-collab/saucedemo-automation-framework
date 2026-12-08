@@ -18,7 +18,7 @@ import com.hanisika.pages.ProductsPage;
 
 public class ProductsTest {
 
-    WebDriver driver;
+   public  WebDriver driver;
     LoginPage loginPage;
     ProductsPage productsPage;
 
@@ -113,4 +113,6 @@ public void verifyLogout() {
             driver.quit();
         }
     }
+    
+  
 }

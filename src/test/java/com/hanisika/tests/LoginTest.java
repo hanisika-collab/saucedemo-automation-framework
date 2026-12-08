@@ -12,7 +12,7 @@ import com.hanisika.pages.LoginPage;
 
 public class LoginTest {
 
-    WebDriver driver;
+    public WebDriver driver;
     LoginPage loginPage;
 
     @BeforeMethod(alwaysRun = true)
