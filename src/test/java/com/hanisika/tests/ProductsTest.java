@@ -22,7 +22,7 @@ public class ProductsTest {
     LoginPage loginPage;
     ProductsPage productsPage;
 
-    @BeforeMethod
+    @BeforeMethod(alwaysRun = true)
     public void setup() {
 
         driver = new ChromeDriver();
@@ -53,7 +53,7 @@ public class ProductsTest {
         productsPage = new ProductsPage(driver);
     }
 
-    @Test
+    @Test(groups = {"products", "smoke"})
     public void verifyProductsPage() {
 
         String actualTitle = productsPage.getProductsTitle();
@@ -65,7 +65,7 @@ public class ProductsTest {
         );
     }
 
-    @Test
+    @Test(groups = {"cart", "smoke"})
     public void verifyAddToCart() {
 
         productsPage.addBackpackToCart();
@@ -83,7 +83,7 @@ public class ProductsTest {
 
 
 
-@Test
+    @Test(groups = {"login", "smoke"})
 public void verifyLogout() {
 
     productsPage.openMenu();
@@ -106,10 +106,7 @@ public void verifyLogout() {
 }
 
 
-
-
-
-    @AfterMethod
+    @AfterMethod(alwaysRun = true)
     public void tearDown() {
 
         if (driver != null) {

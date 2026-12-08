@@ -15,7 +15,7 @@ public class LoginTest {
     WebDriver driver;
     LoginPage loginPage;
 
-    @BeforeMethod
+    @BeforeMethod(alwaysRun = true)
     public void setup() {
 
         driver = new ChromeDriver();
@@ -26,9 +26,10 @@ public class LoginTest {
     }
 
     @Test(
-        dataProvider = "loginData",
-        dataProviderClass = LoginDataProvider.class
-    )
+    	    dataProvider = "loginData",
+    	    dataProviderClass = LoginDataProvider.class,
+    	    groups = {"login", "smoke"}
+    	)
     public void verifyLogin(
             String username,
             String password,
@@ -54,7 +55,7 @@ public class LoginTest {
         }
     }
 
-    @AfterMethod
+    @AfterMethod(alwaysRun = true)
     public void tearDown() {
 
         if (driver != null) {
