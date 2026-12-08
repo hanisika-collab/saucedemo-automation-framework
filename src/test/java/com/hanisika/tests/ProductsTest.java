@@ -80,6 +80,9 @@ public class ProductsTest {
     }
     
 
+
+
+
 @Test
 public void verifyLogout() {
 
@@ -87,18 +90,23 @@ public void verifyLogout() {
 
     productsPage.clickLogout();
 
+    productsPage.waitForLoginPage();
+
     Assert.assertTrue(
-        driver.getCurrentUrl().contains("saucedemo.com"),
+        driver.getCurrentUrl().equals("https://www.saucedemo.com/"),
         "User was not redirected to the login page!"
     );
 
     Assert.assertTrue(
-        driver.findElements(
+        driver.findElement(
             org.openqa.selenium.By.id("login-button")
-        ).size() > 0,
-        "Login button was not displayed after logout!"
+        ).isDisplayed(),
+        "Login button is not visible after logout!"
     );
 }
+
+
+
 
 
     @AfterMethod

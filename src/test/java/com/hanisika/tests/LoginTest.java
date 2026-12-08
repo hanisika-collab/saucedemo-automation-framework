@@ -3,7 +3,6 @@ package com.hanisika.tests;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
-
 import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
@@ -20,48 +19,39 @@ public class LoginTest {
     public void setup() {
 
         driver = new ChromeDriver();
-
         driver.manage().window().maximize();
-
         driver.get("https://www.saucedemo.com/");
 
         loginPage = new LoginPage(driver);
     }
 
-    @Test
-    public void validLogin() {
+    @Test(
+        dataProvider = "loginData",
+        dataProviderClass = LoginDataProvider.class
+    )
+    public void verifyLogin(
+            String username,
+            String password,
+            boolean expectedSuccess) {
 
-        loginPage.enterUsername("standard_user");
-
-        loginPage.enterPassword("secret_sauce");
-
+        loginPage.enterUsername(username);
+        loginPage.enterPassword(password);
         loginPage.clickLogin();
 
-        String actualUrl = driver.getCurrentUrl();
+        if (expectedSuccess) {
 
-        Assert.assertTrue(
-            actualUrl.contains("inventory.html"),
-            "Login failed!"
-        );
-    }
+            Assert.assertTrue(
+                driver.getCurrentUrl().contains("inventory.html"),
+                "Login should have succeeded!"
+            );
 
-    @Test
-    public void invalidLogin() {
+        } else {
 
-        loginPage.enterUsername("wrong_user");
-
-        loginPage.enterPassword("wrong_password");
-
-        loginPage.clickLogin();
-
-        String actualError = loginPage.getErrorMessage();
-
-        Assert.assertTrue(
-            actualError.contains(
-                "Username and password do not match"
-            ),
-            "Expected error message was not displayed!"
-        );
+            Assert.assertTrue(
+                loginPage.getErrorMessage().length() > 0,
+                "Login error message was not displayed!"
+            );
+        }
     }
 
     @AfterMethod

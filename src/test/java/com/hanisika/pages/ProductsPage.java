@@ -37,4 +37,9 @@ public class ProductsPage extends BasePage {
     public void clickLogout() {
         waitForClickability(logoutButton).click();
     }
+
+    public void waitForLoginPage() {
+    waitForVisibility(By.id("login-button"));
+}
+
 }
