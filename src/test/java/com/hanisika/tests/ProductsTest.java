@@ -78,6 +78,28 @@ public class ProductsTest {
             "Product was not added to cart!"
         );
     }
+    
+
+@Test
+public void verifyLogout() {
+
+    productsPage.openMenu();
+
+    productsPage.clickLogout();
+
+    Assert.assertTrue(
+        driver.getCurrentUrl().contains("saucedemo.com"),
+        "User was not redirected to the login page!"
+    );
+
+    Assert.assertTrue(
+        driver.findElements(
+            org.openqa.selenium.By.id("login-button")
+        ).size() > 0,
+        "Login button was not displayed after logout!"
+    );
+}
+
 
     @AfterMethod
     public void tearDown() {

@@ -11,6 +11,8 @@ public class ProductsPage extends BasePage {
             By.id("add-to-cart-sauce-labs-backpack");
     private By shoppingCartBadge =
             By.className("shopping_cart_badge");
+    private By menuButton = By.id("react-burger-menu-btn");
+    private By logoutButton = By.id("logout_sidebar_link");
 
     public ProductsPage(WebDriver driver) {
         super(driver);
@@ -26,5 +28,13 @@ public class ProductsPage extends BasePage {
 
     public String getCartBadge() {
         return waitForVisibility(shoppingCartBadge).getText();
+    }
+    
+    public void openMenu() {
+        waitForClickability(menuButton).click();
+    }
+
+    public void clickLogout() {
+        waitForClickability(logoutButton).click();
     }
 }
